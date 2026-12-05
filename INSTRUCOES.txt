@@ -1,0 +1,121 @@
+========================================================
+   SISTEMA DE LIVRARIA (NoSQL) — INSTRUÇÕES DE INSTALAÇÃO
+========================================================
+
+Desenvolvido em: Python 3.x
+Interface gráfica: CustomTkinter
+Banco de dados: MongoDB (NoSQL orientado a documentos)
+
+
+--------------------------------------------------------
+PRÉ-REQUISITOS
+--------------------------------------------------------
+
+1. Python 3.10 ou superior instalado
+   Download: https://www.python.org/downloads/
+
+2. MongoDB Community Server instalado e em execução
+   Download: https://www.mongodb.com/try/download/community
+
+3. pip (gerenciador de pacotes do Python) — normalmente
+   já incluso com a instalação do Python.
+
+
+--------------------------------------------------------
+PASSO 1 — CONFIGURAR A CONEXÃO COM O MONGODB
+--------------------------------------------------------
+
+Abra o arquivo "codigo_fonte/database.py" em qualquer
+editor de texto e ajuste, se necessário, a URI e o nome do banco:
+
+   DB_CONFIG = {
+       'uri': 'mongodb://localhost:27017/',
+       'dbname': 'livraria_db'
+   }
+
+Salve o arquivo após as alterações.
+
+
+--------------------------------------------------------
+PASSO 2 — INSTALAR AS DEPENDÊNCIAS PYTHON
+--------------------------------------------------------
+
+Abra o terminal (cmd ou PowerShell) dentro da pasta
+"codigo_fonte" e execute:
+
+   pip install -r requirements.txt
+
+Isso instalará automaticamente:
+   - customtkinter  (interface gráfica moderna)
+   - pymongo        (driver oficial do MongoDB para Python)
+
+
+--------------------------------------------------------
+PASSO 3 — IMPORTAR O BACKUP NOSQL (OPCIONAL)
+--------------------------------------------------------
+
+O arquivo "backup_livraria_nosql.json" contém todos os dados
+convertidos no formato documental do MongoDB (incluindo
+autores embutidos nos livros e itens embutidos nas vendas).
+
+Para importar os dados, execute dentro de "codigo_fonte":
+
+   python seed_mongodb.py
+
+
+--------------------------------------------------------
+PASSO 4 — EXECUTAR A APLICAÇÃO
+--------------------------------------------------------
+
+Ainda na pasta "codigo_fonte", execute:
+
+   python app.py
+
+A janela do Sistema de Livraria será aberta.
+
+
+--------------------------------------------------------
+SOLUÇÃO DE PROBLEMAS COMUNS
+--------------------------------------------------------
+
+Erro: "ModuleNotFoundError: No module named 'pymongo'"
+  → Execute novamente: pip install pymongo
+
+Erro: "ServerSelectionTimeoutError" / falha ao conectar
+  → Verifique se o serviço do MongoDB (mongod) está rodando.
+     No Windows: Painel de Controle > Serviços > MongoDB Server
+
+
+--------------------------------------------------------
+ESTRUTURA DO CÓDIGO-FONTE
+--------------------------------------------------------
+
+codigo_fonte/
+├── app.py              → Ponto de entrada da aplicação
+├── database.py         → Configuração, conexão e coleções MongoDB
+├── seed_mongodb.py     → Importação do backup_livraria_nosql.json
+├── requirements.txt    → Dependências do projeto
+├── utils.py            → Funções utilitárias
+├── models/             → Modelos de dados (CRUD no MongoDB)
+│   ├── autor.py
+│   ├── cliente.py
+│   ├── editora.py
+│   ├── funcionario.py
+│   └── livro.py
+├── services/           → Lógica de negócio e agregações NoSQL
+│   ├── livro_autor.py  → Autores embutidos no documento do livro
+│   ├── venda.py        → Vendas com itens embutidos e baixa de estoque
+│   └── relatorios.py   → Aggregation Pipelines do MongoDB
+└── gui/                → Interface gráfica
+    ├── frames/         → Telas do sistema
+    │   ├── autores_frame.py
+    │   ├── clientes_frame.py
+    │   ├── editoras_frame.py
+    │   ├── funcionarios_frame.py
+    │   ├── livros_frame.py
+    │   ├── relatorios_frame.py
+    │   └── vendas_frame.py
+    └── widgets/
+        └── components.py   → Componentes reutilizáveis
+
+========================================================

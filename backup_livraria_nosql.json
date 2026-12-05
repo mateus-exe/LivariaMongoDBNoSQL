@@ -1,0 +1,142 @@
+{
+  "autores": [
+    {
+      "_id": 1,
+      "nome": "Frank Herbert",
+      "nacionalidade": "EUA",
+      "indicador_cancelado": false
+    },
+    {
+      "_id": 2,
+      "nome": "Tolkien",
+      "nacionalidade": "Ingles",
+      "indicador_cancelado": false
+    }
+  ],
+  "clientes": [
+    {
+      "_id": 1,
+      "nome": "Marcos",
+      "cpf": "11122233344",
+      "email": "marcos.silva@exemplo.com",
+      "telefone": "11999990001",
+      "indicador_cancelado": false
+    }
+  ],
+  "editoras": [
+    {
+      "_id": 1,
+      "nome": "Aleph",
+      "endereco": "Rua das Tulipas, 43",
+      "telefone": "1133334444",
+      "indicador_cancelado": false
+    },
+    {
+      "_id": 2,
+      "nome": "Panini",
+      "endereco": "Rua 123",
+      "telefone": "4773483",
+      "indicador_cancelado": false
+    }
+  ],
+  "funcionarios": [
+    {
+      "_id": 1,
+      "nome": "João",
+      "cargo": "Vendedor",
+      "salario": 2000.0,
+      "indicador_cancelado": false
+    }
+  ],
+  "livros": [
+    {
+      "_id": 2,
+      "titulo": "Duna",
+      "isbn": "123456",
+      "ano_publicacao": 2017,
+      "preco": 90.0,
+      "estoque": 0,
+      "id_editora": 1,
+      "autores_ids": [1],
+      "indicador_cancelado": false
+    },
+    {
+      "_id": 3,
+      "titulo": "Album da copa",
+      "isbn": "1231231",
+      "ano_publicacao": 2026,
+      "preco": 20.0,
+      "estoque": 298,
+      "id_editora": 2,
+      "autores_ids": [],
+      "indicador_cancelado": false
+    }
+  ],
+  "vendas": [
+    {
+      "_id": 2,
+      "id_cliente": 1,
+      "id_funcionario": 1,
+      "data_venda": "2026-09-28",
+      "itens": [
+        {
+          "id_livro": 2,
+          "quantidade": 1,
+          "preco_unitario": 90.0
+        }
+      ]
+    },
+    {
+      "_id": 4,
+      "id_cliente": 1,
+      "id_funcionario": 1,
+      "data_venda": "2026-09-29",
+      "itens": [
+        {
+          "id_livro": 2,
+          "quantidade": 1,
+          "preco_unitario": 90.0
+        }
+      ]
+    },
+    {
+      "_id": 5,
+      "id_cliente": 1,
+      "id_funcionario": 1,
+      "data_venda": "2026-09-29",
+      "itens": [
+        {
+          "id_livro": 2,
+          "quantidade": 9,
+          "preco_unitario": 90.0
+        }
+      ]
+    },
+    {
+      "_id": 6,
+      "id_cliente": 1,
+      "id_funcionario": 1,
+      "data_venda": "2026-09-29",
+      "itens": [
+        {
+          "id_livro": 3,
+          "quantidade": 2,
+          "preco_unitario": 20.0
+        },
+        {
+          "id_livro": 2,
+          "quantidade": 1,
+          "preco_unitario": 90.0
+        }
+      ]
+    }
+  ],
+  "counters": [
+    { "_id": "autores", "seq": 2 },
+    { "_id": "clientes", "seq": 1 },
+    { "_id": "editoras", "seq": 2 },
+    { "_id": "funcionarios", "seq": 1 },
+    { "_id": "livros", "seq": 3 },
+    { "_id": "vendas", "seq": 6 }
+  ]
+}
